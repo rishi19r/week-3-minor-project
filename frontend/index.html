@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Player Stats Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+<div class="logo">
+  <svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+    <svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Primary Gradient -->
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Secondary Gradient -->
+    <linearGradient id="secondaryGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow Filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Drop Shadow -->
+    <filter id="dropshadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.3)"/>
+    </filter>
+  </defs>
+  
+  <!-- Background Circle with Glass Effect -->
+  <circle cx="20" cy="20" r="18" 
+          fill="url(#primaryGradient)" 
+          opacity="0.15" 
+          filter="url(#glow)">
+    <animate attributeName="opacity" values="0.1;0.2;0.1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Main Icon Container -->
+  <g transform="translate(20, 20)" filter="url(#dropshadow)">
+    <!-- Chart Bars -->
+    <rect x="-12" y="2" width="3" height="10" fill="url(#primaryGradient)" rx="1.5">
+      <animate attributeName="height" values="6;12;6" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="6;0;6" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    
+    <rect x="-6" y="-2" width="3" height="14" fill="url(#primaryGradient)" rx="1.5">
+      <animate attributeName="height" values="10;16;10" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="2;-6;2" dur="2.5s" repeatCount="indefinite"/>
+    </rect>
+    
+    <rect x="0" y="4" width="3" height="8" fill="url(#primaryGradient)" rx="1.5">
+      <animate attributeName="height" values="4;10;4" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="8;2;8" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+    
+    <rect x="6" y="0" width="3" height="12" fill="url(#primaryGradient)" rx="1.5">
+      <animate attributeName="height" values="8;14;8" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="4;-2;4" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    
+    <!-- Trending Arrow -->
+    <path d="M -8 -8 L -2 -12 L 4 -10 L 10 -14" 
+          stroke="url(#secondaryGradient)" 
+          stroke-width="2.5" 
+          fill="none" 
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.9">
+      <animate attributeName="stroke-dasharray" values="0,100;20,80;0,100" dur="3s" repeatCount="indefinite"/>
+    </path>
+    
+    <!-- Arrow Head -->
+    <path d="M 8 -16 L 12 -14 L 10 -12" 
+          stroke="url(#secondaryGradient)" 
+          stroke-width="2.5" 
+          fill="none" 
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.9">
+    </path>
+    
+    <!-- Data Points -->
+    <circle cx="-8" cy="-8" r="2" fill="url(#primaryGradient)" opacity="0.8">
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-2" cy="-12" r="2" fill="url(#primaryGradient)" opacity="0.8">
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="2.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="4" cy="-10" r="2" fill="url(#primaryGradient)" opacity="0.8">
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="10" cy="-14" r="2" fill="url(#primaryGradient)" opacity="0.8">
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="1.9s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Text Logo -->
+  <text x="48" y="16" 
+        font-family="Inter, system-ui, sans-serif" 
+        font-size="14" 
+        font-weight="800" 
+        fill="url(#primaryGradient)"
+        filter="url(#dropshadow)">
+    Player
+  </text>
+  
+  <text x="48" y="30" 
+        font-family="Inter, system-ui, sans-serif" 
+        font-size="12" 
+        font-weight="600" 
+        fill="url(#secondaryGradient)"
+        opacity="0.9">
+    stats
+  </text>
+  
+  <!-- Accent Dots -->
+  <circle cx="110" cy="12" r="1" fill="url(#primaryGradient)" opacity="0.6">
+    <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="115" cy="18" r="1.5" fill="url(#secondaryGradient)" opacity="0.5">
+    <animate attributeName="opacity" values="0.2;0.7;0.2" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="108" cy="25" r="1" fill="url(#primaryGradient)" opacity="0.4">
+    <animate attributeName="opacity" values="0.1;0.6;0.1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
+  </svg>
+</div>
+<div class="titles">
+  <h1>Player Stats</h1>
+  <p>Track your stats.</p>
+</div>
+
+    </div>
+    <div class="actions">
+      <input id="searchInput" class="input" placeholder="Search by name, team, position" />
+      <select id="sortSelect" class="input">
+        <option value="name">Sort: Name</option>
+        <option value="team">Sort: Team</option>
+        <option value="position">Sort: Position</option>
+        <option value="points">Sort: Points</option>
+        <option value="assists">Sort: Assists</option>
+        <option value="rebounds">Sort: Rebounds</option>
+      </select>
+      <button id="addPlayerBtn" class="btn primary">+ Add Player</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <h2>Roster</h2>
+        <span id="countBadge" class="badge">0 players</span>
+      </div>
+      <div class="table-wrap">
+        <table id="playersTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Team</th>
+              <th>Position</th>
+              <th>Games</th>
+              <th>PTS</th>
+              <th>AST</th>
+              <th>REB</th>
+              <th>W-L</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="playersTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add Player</h3>
+        <button id="closeModal" class="icon-btn" title="Close">✕</button>
+      </div>
+      <form id="playerForm" class="form">
+        <input type="hidden" id="playerId"/>
+        <div class="grid">
+          <div class="field">
+            <label>Name</label>
+            <input id="nameInput" class="input" placeholder="e.g., Stephen Curry" required/>
+          </div>
+          <div class="field">
+            <label>Team</label>
+            <input id="teamInput" class="input" placeholder="e.g., Warriors"/>
+          </div>
+          <div class="field">
+            <label>Position</label>
+            <input id="positionInput" class="input" placeholder="e.g., PG"/>
+          </div>
+        </div>
+        <details class="details">
+          <summary>Stats</summary>
+          <div class="grid">
+            <div class="field"><label>Games</label><input id="gamesInput" class="input" type="number" min="0" value="0"/></div>
+            <div class="field"><label>Points</label><input id="pointsInput" class="input" type="number" min="0" value="0"/></div>
+            <div class="field"><label>Assists</label><input id="assistsInput" class="input" type="number" min="0" value="0"/></div>
+            <div class="field"><label>Rebounds</label><input id="reboundsInput" class="input" type="number" min="0" value="0"/></div>
+            <div class="field"><label>Wins</label><input id="winsInput" class="input" type="number" min="0" value="0"/></div>
+            <div class="field"><label>Losses</label><input id="lossesInput" class="input" type="number" min="0" value="0"/></div>
+          </div>
+        </details>
+        <div class="modal-actions">
+          <button type="button" id="deleteBtn" class="btn danger hidden">Delete</button>
+          <button type="submit" class="btn primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>window.API_BASE="http://localhost:4000/api";</script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

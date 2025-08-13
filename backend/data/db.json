@@ -1,0 +1,20 @@
+{
+  "players": [
+    {
+      "id": "01",
+      "name": "LeBron James",
+      "team": "LAL",
+      "position": "Forward",
+      "stats": {
+        "games": 20,
+        "points": 540,
+        "assists": 120,
+        "rebounds": 150,
+        "wins": 15,
+        "losses": 5
+      },
+      "createdAt": 1689000000000,
+      "updatedAt": 1755062273988
+    }
+  ]
+}
